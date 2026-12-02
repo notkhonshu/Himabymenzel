@@ -73,7 +73,7 @@
                         @endif
 
                         @if (!empty($cta['link']))
-                            <a href="{{ $cta['link'] }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline inline-block mt-6">
+                            <a href="{{ $cta['link'] }}" rel="noopener noreferrer" class="btn btn-outline inline-block mt-6">
                                 {{ $cta['text'] ?? 'Book Now' }}
                             </a>
                         @endif

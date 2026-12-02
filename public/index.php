@@ -4,7 +4,7 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-$base = '/';
+$base = '/himabymenzel/';
 $_SERVER['SCRIPT_NAME'] = $base . '/index.php';
 $_SERVER['PHP_SELF']    = $base . '/index.php';
 

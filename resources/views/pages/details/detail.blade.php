@@ -53,14 +53,4 @@
             ],
         ])
     @endif
-
-    @include('components.sections.type9', [
-        'section_data' => [
-            'id'        => 'detail_related',
-            'tag_title' => 'h2',
-            'title'     => $detail['related_title'],
-            'more'      => $detail['related_more'],
-            'items'     => $detail['related'],
-        ],
-    ])
 @endsection

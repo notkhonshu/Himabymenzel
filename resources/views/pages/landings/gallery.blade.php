@@ -1,16 +1,19 @@
 @extends('layouts.main')
 
 @section('content')
+    @php
+        $heroImage = \App\Support\DetailPage::image('assets/img/static/gallery/18.webp');
+    @endphp
     @include('components.sections.type1', [
         'section_data' => [
             'id'         => 'gallery_hero',
             'tag_title'  => 'h1',
             'title'      => 'Gallery',
-            'tagline'    => 'Bali Relaxing Resort & Spa',
+            'tagline'    => config('app.name') . ' by Menzel',
             'background' => [
                 'type'  => 'image',
-                'image' => ($cover = collect($items)->pluck('url')->first())
-                    ? ['url' => $cover, 'alt' => 'Gallery']
+                'image' => $heroImage
+                    ? ['url' => $heroImage, 'alt' => 'About ' . config('app.name') . ' by Menzel']
                     : null,
             ],
         ],

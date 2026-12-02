@@ -28,17 +28,15 @@
 
     $links = [
         ['title' => 'Accommodation', 'url' => route('room.index')],
-        ['title' => 'Facility',      'url' => route('facility.index')],
-        ['title' => 'Promotion',     'url' => route('page', 'promotion')],
-        ['title' => 'Hotel News',    'url' => route('hotel-news.index')],
+        ['title' => 'Our Facility',  'url' => route('facility.index')],
+        ['title' => 'Gallery',       'url' => route('gallery.index')],
+        ['title' => 'Contact Us',    'url' => route('contact-us.index')],
     ];
 
     $image = \App\Support\DetailPage::image(config('data.rooms.0.feature_image'));
 @endphp
 
 @section('content')
-    {{-- Pita gelap supaya navbar putih tetap terbaca di halaman terang.
-         Hapus jika navbar Anda sudah punya background sendiri. --}}
     <div class="bg-dark h-24 md:h-28"></div>
 
     <main class="bg-background-secondary font-body text-body">

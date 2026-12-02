@@ -16,22 +16,24 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
-            $status = $response->getStatusCode();
-            if ($request->expectsJson() || $status < 400 || ($status === 500 && config('app.debug'))) {
-                return $response;
-            }
+    $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
+        $status = $response->getStatusCode();
 
-            try {
-                $headers = array_intersect_key(
-                    $response->headers->all(),
-                    array_flip(['retry-after', 'allow'])
-                );
+        if ($request->expectsJson() || $status < 400 || ($status >= 500 && config('app.debug'))) {
+            return $response;
+        }
 
-                return response()->view('components.errors.error', ['status' => $status], $status, $headers);
-            } catch (Throwable) {
-                report($th);  
-                return $response;
-            }
-        });
-    })->create();
+        try {
+            $headers = array_intersect_key(
+                $response->headers->all(),
+                array_flip(['retry-after', 'allow'])
+            );
+
+            return response()->view('components.errors.error', ['status' => $status], $status, $headers);
+        } catch (Throwable $th) {
+            report($th);
+
+            return $response;
+        }
+    });
+})->create();

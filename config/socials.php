@@ -2,16 +2,16 @@
 
 return [
     'instagram' => [
-        'name' => "Bali Relaxing Resort & Spa",
-        'url'  => "https://www.instagram.com/balirelaxingresort/",
+        'name' => "Hima by Menzel",
+        'url'  => "https://www.instagram.com/himabymenzel/",
     ],
     'facebook' => [
-        'name' => "Bali Relaxing Resort & Spa",
-        'url'  => "https://www.facebook.com/balirelaxing/",
-    ],
-    'tiktok' => [
         'name' => "Yorx",
         'url'  => "",
+    ],
+    'tiktok' => [
+        'name' => "Hima by Menzel",
+        'url'  => "https://www.tiktok.com/@hima.by.menzel",
     ],
     'youtube' => [
         'name' => "Yorx",
@@ -22,21 +22,21 @@ return [
         'url'  => "",
     ],
     'customer_service' => [
-        'email'         => 'brr@balirelaxing.com',
-        'url_email'     => 'mailto:brr@balirelaxing.com',
-        'whatsapp'      => "",
-        'url_whatsapp'  => "",
-        'tel'           => "(+62 361) 778333 (Hunting)",
-        'url_tel'       => "tel:62361778333"
+        'email'         => 'reservation@himabymenzel.com',
+        'url_email'     => 'mailto:reservation@himabymenzel.com',
+        'whatsapp'      => "+62 821-3849-221",
+        'url_whatsapp'  => "https://wa.me/628213849221",
+        'tel'           => "",
+        'url_tel'       => ""
     ],
     'marketing' => [
         'email'    => '',
         'whatsapp' => '',
     ],
     'address' => [
-        'name'         => "Bali Relaxing Resort & Spa",
-        'street'       => "Jl. Pratama No.62, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
-        'url'          => "https://maps.app.goo.gl/1us7NG3GQSfNg6iH6",
+        'name'         => "Hima by Menzel",
+        'street'       => "Jl. Raya Penelokan No.890, Batur Sel., Kec. Kintamani, Kabupaten Bangli, Bali 80652",
+        'url'          => "https://maps.app.goo.gl/MozDRx3hVtAQn3s19",
     ],
-    'book_url' => env('BOOKING_URL', 'https://www.booknpay.net/banner.php?hid=U1JTMDAwMzc'),
+    'book_url' => env('BOOKING_URL', 'https://www.booknpay.net/banner.php?hid=U1JTMDExNDI'),
 ];

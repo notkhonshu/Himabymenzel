@@ -25,6 +25,7 @@
                 <article data-type5-slide class="absolute inset-0 {{ $loop->first ? '' : 'invisible' }}" @if (! $loop->first) aria-hidden="true" @endif>
                     <img
                         data-type5-img
+                        draggable="false"
                         src="{{ $item['img']['url'] }}"
                         alt="{{ $item['img']['alt'] }}"
                         loading="{{ $loop->first ? 'eager' : 'lazy' }}"
@@ -58,6 +59,16 @@
         </div>
 
         <div class="absolute inset-0 z-20 pointer-events-none">
+            @if ($items->count() > 1)
+                <button type="button" data-type5-prev aria-label="Previous slide" class="hidden md:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center border border-white/60 bg-black/30 text-white hover:bg-white hover:text-black transition-colors duration-300 pointer-events-auto cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+
+                <button type="button" data-type5-next aria-label="Next slide" class="hidden md:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center border border-white/60 bg-black/30 text-white hover:bg-white hover:text-black transition-colors duration-300 pointer-events-auto cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            @endif
+
             <div class="absolute inset-x-0 bottom-0 pb-8">
                 <div class="max-w-7xl mx-auto px-7">
                     <p data-type5-counter class="font-heading italic text-fluid-small text-on-media text-right mb-4">{{ sprintf('%02d / %02d', 1, $items->count()) }}</p>

@@ -18,7 +18,7 @@
             'url'         => $item['url']['link'] ?? null,
             'cta'         => $item['url']['text'] ?? 'Book Now',
         ])
-        ->filter(fn ($item) => $item['title'] !== '')
+        ->filter(fn ($item) => $item['title'] !== '' || $item['description'] !== '')
         ->values();
 @endphp
 
@@ -30,7 +30,7 @@
     <section id="{{ $section_data['id'] ?? '' }}-{{ $loop->iteration }}" class="section-type-4 section {{ $isSecondary ? 'bg-background-secondary' : 'bg-background' }}">
         <div class="max-w-7xl mx-auto px-7">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-9 md:gap-16 items-center">
-                <div class="aspect-[3/4] bg-border overflow-hidden {{ $isSecondary ? 'md:order-2' : '' }}">
+                <div class="image-reveal aspect-[3/4] bg-border overflow-hidden {{ $isSecondary ? 'md:order-2' : '' }}" data-reveal-direction="{{ $isSecondary ? 'right' : 'left' }}" data-reveal-duration="1.4">
                     @if (filled($item['img']['url']))
                         <img src="{{ $item['img']['url'] }}" alt="{{ $item['img']['alt'] }}" loading="lazy" class="w-full h-full object-cover">
                     @endif
@@ -41,9 +41,11 @@
                         <p class="font-heading italic text-fluid-lead text-muted mb-2">{{ $item['eyebrow'] }}</p>
                     @endif
 
-                    <{!! $tag_title !!} class="font-heading text-fluid-h2 mb-5">
-                        {{ $item['title'] }}
-                    </{!! $tag_title !!}>
+                    @if ($item['title'] !== '')
+                        <{!! $tag_title !!} class="font-heading text-fluid-h2 mb-5">
+                            {{ $item['title'] }}
+                        </{!! $tag_title !!}>
+                    @endif
 
                     @if ($item['meta']->isNotEmpty())
                         <ul class="flex flex-wrap gap-x-6 gap-y-1 mb-5 text-fluid-body">

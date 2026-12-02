@@ -10,76 +10,68 @@
 
 /* =========================================================
    DESIGN TOKENS
-   Warna diurutkan dari TERANG -> GELAP (berdasarkan lightness)
    ========================================================= */
 
-:root {
-    /* 01 - 05 : netral terang */
-    --color-white: #FFFFFF;
-    --color-background: #FFFFFF;
-    --color-background-secondary: #F7F7F5;
-    --color-section: #F1E6D6;
-    --color-primary-soft: #F3E1DF;
-    --color-border: #E5DDD3;
+    :root {
+        --color-white: #FFFFFF;
+        --color-background: #F5F1E8;
+        --color-background-secondary: #EEE9DC;
+        --color-section: #E4DED0;
+        --color-primary-soft: #E8E5D8;
+        --color-border: #D8D1C0;
 
-    /* 06 - 09 : aksen & merah muda-sedang */
-    --color-accent-light: #E5A96D;
-    --color-accent: #D98A3D;
-    --color-primary-light: #D76A61;
-    --color-primary: #C1352A;
+        --color-accent-light: #D2BD91;
+        --color-accent: #B69A65;
+        --color-primary-light: #85866C;
+        --color-primary: #4A4B2B;
 
-    /* 10 - 15 : merah tua & teks sedang */
-    --color-secondary-light: #A64A40;
-    --color-text-light: #625954;
-    --color-primary-hover: #9F2B23;
-    --color-secondary-red: #931C1F;
-    --color-secondary: #7A1E16;
+        --color-secondary-light: #A6A68D;
+        --color-text-light: #858477;
+        --color-primary-hover: #383A20;
+        --color-secondary-red: #876B58;
+        --color-secondary: #65664B;
 
-    /* 16 - 17 : paling gelap */
-    --color-text: #241B17;
-    --color-secondary-black: #1B1A1A;
+        --color-text: #656559;
+        --color-secondary-black: #292A22;
 
-    /* alias semantik */
-    --color-heading: var(--color-text);
-    --color-on-media: #FFFFFF;
+        --color-heading: var(--color-secondary-black);
+        --color-on-media: #FFFFFF;
 
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Jost', sans-serif;
+        --font-heading: 'Playfair Display', serif;
+        --font-body: 'Jost', sans-serif;
 
-    --font-light: 300;
-    --font-regular: 400;
-    --font-medium: 500;
-    --font-semibold: 600;
-    --font-bold: 700;
+        --font-light: 300;
+        --font-regular: 400;
+        --font-medium: 500;
+        --font-semibold: 600;
+        --font-bold: 700;
 
-    --heading-line-height: 1.2;
-    --body-line-height: 1.7;
+        --heading-line-height: 1.2;
+        --body-line-height: 1.7;
 
-    --section-padding: 100px;
-    --section-padding-mobile: 60px;
+        --section-padding: 100px;
+        --section-padding-mobile: 60px;
 
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 12px;
 
-    --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
+        --transition-fast: 0.2s ease;
+        --transition-normal: 0.3s ease;
+        --transition-slow: 0.5s ease;
 
-    /* ---------- FLUID TYPE SCALE (375px -> 1440px) ---------- */
-    --text-display: clamp(3rem, 1.944rem + 4.507vw, 6rem);       
-    --text-h1:      clamp(2.5rem, 1.796rem + 3.005vw, 4.5rem);   
-    --text-h2:      clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem);  
-    --text-h3:      clamp(1.5rem, 1.324rem + 0.751vw, 2rem);     
-    --text-lead:    clamp(1rem, 0.912rem + 0.376vw, 1.25rem);    
-    --text-body:    clamp(0.9375rem, 0.8935rem + 0.188vw, 1.0625rem); 
-    --text-small:   clamp(0.8125rem, 0.7905rem + 0.094vw, 0.875rem);  
+        --text-display: clamp(3rem, 1.944rem + 4.507vw, 6rem);       
+        --text-h1:      clamp(2.5rem, 1.796rem + 3.005vw, 4.5rem);   
+        --text-h2:      clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem);  
+        --text-h3:      clamp(1.5rem, 1.324rem + 0.751vw, 2rem);     
+        --text-lead:    clamp(1rem, 0.912rem + 0.376vw, 1.25rem);    
+        --text-body:    clamp(0.9375rem, 0.8935rem + 0.188vw, 1.0625rem); 
+        --text-small:   clamp(0.8125rem, 0.7905rem + 0.094vw, 0.875rem);  
 
-}
+    }
 
 /* =========================================================
-   UTILITIES  (dalam @layer utilities, hover:/md: bisa dipakai)
-   Urutan: terang -> gelap
+   UTILITIES
    ========================================================= */
 
 @layer utilities {

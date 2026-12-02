@@ -1,16 +1,19 @@
 @extends('layouts.main')
 
 @section('content')
+    @php
+        $heroImage = \App\Support\DetailPage::image('assets/img/static/gallery/28.webp');
+    @endphp
     @include('components.sections.type1', [
         'section_data' => [
             'id'         => 'contact_hero',
             'tag_title'  => 'h1',
             'title'      => $detail['title'],
-            'tagline'    => 'Bali Relaxing Resort & Spa',
+            'tagline'    => config('app.name') . ' by Menzel',
             'background' => [
                 'type'  => 'image',
-                'image' => $detail['cover']
-                    ? ['url' => $detail['cover'], 'alt' => $detail['title']]
+                'image' => $heroImage
+                    ? ['url' => $heroImage, 'alt' => 'About ' . config('app.name') . ' by Menzel']
                     : null,
             ],
         ],
@@ -39,8 +42,8 @@
     @include('components.sections.type6', [
         'section_data' => [
             'id'    => 'map_section',
-            'title' => 'Bali Relaxing Resort Location',
-            'embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.0878411608146!2d115.22143317592986!3d-8.777806189679149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd2430f64c91971%3A0x983c89f4280ffa82!2sBali%20Relaxing%20Resort%20%26%20Spa!5e0!3m2!1sid!2sid!4v1790584952603!5m2!1sid!2sid',
+            'title' => config('app.name') . ' by Menzel',
+            'embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.3459234851566!2d115.33999347592413!3d-8.268325183101634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd1f5b4640fcd61%3A0xd83e65620fdc5305!2sHima%20By%20Menzel!5e0!3m2!1sid!2sid!4v1794452848084!5m2!1sid!2sid',
         ],
     ])
 @endsection

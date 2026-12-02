@@ -6,7 +6,7 @@
             'id'         => 'room_hero',
             'tag_title'  => 'h1',
             'title'      => 'Accommodation',
-            'tagline'    => 'Bali Relaxing Resort & Spa',
+            'tagline'    => config('app.name'). ' by Menzel',
             'background' => [
                 'type'  => 'image',
                 'image' => ($cover = collect($items)->pluck('img.url')->filter()->first())

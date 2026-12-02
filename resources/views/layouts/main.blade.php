@@ -18,17 +18,6 @@
             ->values()
             ->all();
 
-        $facilityMenu = collect(config('data.facilityAndActivity', []))
-            ->filter(fn ($item) => filled($item['title'] ?? '') && filled($item['slug'] ?? ''))
-            ->map(fn ($item) => [
-                'title'  => $item['title'],
-                'slug'   => $item['slug'],
-                'url'    => route('facility.detail', $item['slug']),
-                'active' => request()->routeIs('facility.detail') && request()->route('slug') === $item['slug'],
-            ])
-            ->values()
-            ->all();
-
         $navbarmenu = [
             [
                 'title'  => 'Home',
@@ -37,24 +26,10 @@
                 'active' => request()->routeIs('index'),
             ],
             [
-                'title'    => 'Hotel News',
-                'slug'     => 'hotel-news',
-                'url'      => route('hotel-news.index'),
-                'active'   => request()->routeIs('hotel-news.*', 'event-activity.*', 'whats-new.*'),
-                'sub_menu' => [
-                    [
-                        'title'  => 'Event Activity',
-                        'slug'   => 'event-activity',
-                        'url'    => route('event-activity.index'),
-                        'active' => request()->routeIs('event-activity.*'),
-                    ],
-                    [
-                        'title'  => 'What’s New',
-                        'slug'   => 'whats-new',
-                        'url'    => route('whats-new.index'),
-                        'active' => request()->routeIs('whats-new.*'),
-                    ],
-                ],
+                'title' => 'About Us',
+                'slug'  => 'about-us',
+                'url'   => route('page', 'about-us'),
+                'active'=> request()->is('about-us')
             ],
             [
                 'title'    => 'Accommodation',
@@ -64,17 +39,16 @@
                 'sub_menu' => $accommodationMenu,
             ],
             [
-                'title'    => 'Our Facility',
-                'slug'     => 'facility',
-                'url'      => route('facility.index'),
-                'active'   => request()->routeIs('facility.*'),
-                'sub_menu' => $facilityMenu,
+                'title'     => 'Restaurant',
+                'slug'     => 'restaurant',
+                'url'      => route('page', 'restaurant'),
+                'active'   => request()->routeIs('restaurant'), 
             ],
             [
-                'title'  => 'Promotion',
-                'slug'   => 'promotion',
-                'url'    => route('page', 'promotion'),
-                'active' => request()->is('promotion'),
+                'title'     => 'Experience',
+                'slug'     => 'experience',
+                'url'      => route('page', 'experience'),
+                'active'   => request()->routeIs('experience'), 
             ],
             [
                 'title'  => 'Gallery',
@@ -146,19 +120,15 @@
 
             'book_url' => $bookUrl,
 
-            'explore' => collect(['Home', 'Promotion', 'Gallery', 'Contact Us'])
+            'explore' => collect(['Home', 'About Us', 'Restaurant', 'Experience', 'Gallery', 'Contact Us'])
                 ->map(fn ($title) => $menuByTitle->get($title))
                 ->filter()
                 ->map(fn ($item) => ['title' => $item['title'], 'url' => $item['url']])
                 ->values()
                 ->all(),
 
-            'rooms'          => $accommodationMenu,
-            'rooms_url'      => route('room.index'),
-            'facilities'     => $facilityMenu,
-            'facilities_url' => route('facility.index'),
-
-            'hotel_news' => $menuByTitle->get('Hotel News')['sub_menu'] ?? [],
+            'rooms'     => $accommodationMenu,
+            'rooms_url' => route('room.index'),
 
             'socials' => $socials,
         ];

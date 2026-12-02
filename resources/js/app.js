@@ -1,6 +1,9 @@
 import './bootstrap';
+import './utility/section.js'
 import './utility/navbar.js';
 import './utility/footer.js';
 import './utility/swiper.js';
 import './utility/promotion.js';
 import './utility/gallery.js';
+import './utility/gsap.js';
+import './utility/popup.js';

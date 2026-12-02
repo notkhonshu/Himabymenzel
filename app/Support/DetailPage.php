@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 class DetailPage
 {
-    private const PLACEHOLDER = 'assets/img/static/lazy/placeholder.png';
+    private const PLACEHOLDER = 'assets/img/static/dummy/dummy.jpg';
 
     public static function room(array $room, Collection $all): array
     {
@@ -16,15 +16,13 @@ class DetailPage
         return [
             'title'       => $title,
             'eyebrow'     => 'Accommodation',
-            'cover'       => self::image($room['feature_image'] ?? null),
+            'cover'       => self::cover($room),
             'excerpt'     => self::text($room['excerpt'] ?? ''),
             'description' => self::list($room['description'] ?? []),
-            'meta'        => self::meta([
-                'Room Size'   => $room['size'] ?? '',
-                'Total Rooms' => $room['total_room'] ?? '',
-            ]),
-            'amenities'   => self::list($room['amenities'] ?? []),
-            'gallery'     => self::gallery($room['galleries'] ?? $room['gallery'] ?? [], $title),
+            'meta'        => self::keyInfo($room['amenities'] ?? []),
+            'amenities'   => self::list($room['facilities'] ?? []),
+            'highlights'  => self::list($room['highlights'] ?? []),
+            'gallery'     => self::gallery($room['gallery'] ?? $room['galleries'] ?? [], $title),
             'cta'         => self::cta('Book Now', config('socials.book_url')),
 
             'related_eyebrow' => 'Continue Exploring',
@@ -32,109 +30,53 @@ class DetailPage
             'related_more'    => ['text' => 'View All Rooms', 'link' => route('room.index')],
             'related'         => self::related(
                 $all->where('slug', '!=', $room['slug'] ?? null),
-                'feature_image',
                 'room.detail'
             ),
         ];
     }
 
-    public static function facility(array $item, Collection $all): array
+    public static function facility(array $facility): array
     {
-        $title    = self::text($item['title'] ?? '');
-        $category = ucfirst(self::text(Arr::first(Arr::wrap($item['categories'] ?? ''))));
+        $title = self::text($facility['title'] ?? '');
 
         return [
             'title'       => $title,
-            'eyebrow'     => $category ?: 'Facility',
-            'cover'       => self::image($item['feature_images'] ?? null),
-            'excerpt'     => self::text($item['excerpt'] ?? ''),
-            'description' => self::list($item['description'] ?? []),
-            'meta'        => self::meta([
-                'Opening Hours' => $item['open_time'] ?? '',
-                'Category'      => $category,
-            ]),
-            'amenities'   => self::list($item['amenities'] ?? []),
-            'gallery'     => self::gallery($item['gallery'] ?? $item['galleries'] ?? [], $title),
-            'cta'         => self::cta('Make a Reservation', $item['url'] ?? ''),
-
-            'related_eyebrow' => 'Continue Exploring',
-            'related_title'   => 'Other Facilities & Activities',
-            'related_more'    => ['text' => 'View All Facilities & Activities', 'link' => route('facility.index')],
-            'related'         => self::related(
-                $all->where('slug', '!=', $item['slug'] ?? null),
-                'feature_images',
-                'facility.detail'
-            ),
+            'eyebrow'     => 'Facilities',
+            'cover'       => self::cover($facility),
+            'excerpt'     => self::text($facility['excerpt'] ?? ''),
+            'description' => self::list($facility['description'] ?? []),
+            'meta'        => self::keyInfo($facility['info'] ?? []),
+            'amenities'   => self::list($facility['features'] ?? []),
+            'gallery'     => self::gallery($facility['gallery'] ?? $facility['galleries'] ?? [], $title),
+            'cta'         => self::cta('Book Now', config('socials.customer_service.url_email')),
         ];
     }
 
-    public static function eventActivity(array $item, Collection $all): array
+    public static function experiences(array $items): array
     {
-        $title = self::text($item['title'] ?? '');
+        return collect($items)
+            ->filter(fn ($e) => filled($e['title'] ?? ''))
+            ->map(function ($e) {
+                $title  = self::text($e['title']);
+                $alt    = trim($title . ' ' . config('app.name'));
+                $images = self::gallery($e['gallery'] ?? $e['galleries'] ?? [], $title);
 
-        return [
-            'title'       => $title,
-            'eyebrow'     => 'Event Activity',
-            'cover'       => self::image($item['images'] ?? null),
-            'excerpt'     => self::text($item['excerpt'] ?? ''),
-            'description' => self::list($item['description'] ?? []),
-            'meta'        => [],
-            'amenities'   => [],
-            'gallery'     => self::gallery($item['gallery'] ?? [], $title),
-            'cta'         => self::cta('Inquire Now', route('page', 'contact-us')),
+                if (! $images) {
+                    $images = [['url' => self::cover($e) ?? self::placeholder(), 'alt' => $alt]];
+                }
 
-            'related_eyebrow' => 'Continue Exploring',
-            'related_title'   => 'Other Events & Activities',
-            'related_more'    => ['text' => 'View All Events & Activities', 'link' => route('event-activity.index')],
-            'related'         => self::related(
-                $all->where('slug', '!=', $item['slug'] ?? null),
-                'images',
-                'event-activity.detail'
-            ),
-        ];
-    }
-
-    public static function whatsNew(array $item, Collection $all): array
-    {
-        $title = self::text($item['title'] ?? '');
-        $list  = $all->values();
-        $index = $list->search(fn ($i) => ($i['slug'] ?? null) === ($item['slug'] ?? null));
-
-        $neighbor = function (int $step) use ($list, $index) {
-            if ($index === false || $list->count() < 2) {
-                return null;
-            }
-
-            $n = $list->get(($index + $step + $list->count()) % $list->count());
-
-            return filled($n['title'] ?? '') && filled($n['slug'] ?? '')
-                ? ['title' => self::text($n['title']), 'url' => route('whats-new.detail', $n['slug'])]
-                : null;
-        };
-
-        return [
-            'title'       => $title,
-            'eyebrow'     => 'What’s New',
-            'cover'       => self::image($item['images'] ?? null),
-            'excerpt'     => self::text($item['excerpt'] ?? ''),
-            'description' => self::list($item['description'] ?? []),
-            'cta'         => self::cta('Inquire Now', route('page', 'contact-us')),
-            'breadcrumbs' => [
-                ['title' => 'Hotel News', 'url' => route('hotel-news.index')],
-                ['title' => 'What’s New', 'url' => route('whats-new.index')],
-                ['title' => $title,       'url' => null],
-            ],
-            'prev'        => $neighbor(-1),
-            'next'        => $neighbor(1),
-
-            'related_title' => 'Other News',
-            'related_more'  => ['text' => 'View All News', 'link' => route('whats-new.index')],
-            'related'       => self::related(
-                $all->where('slug', '!=', $item['slug'] ?? null),
-                'images',
-                'whats-new.detail'
-            ),
-        ];
+                return [
+                    'title'       => $title,
+                    'description' => self::text($e['description'] ?? $e['excerpt'] ?? ''),
+                    'url'         => [
+                        'text' => self::text($e['cta'] ?? '') ?: 'Inquire now',
+                        'link' => self::text($e['link'] ?? '') ?: config('socials.customer_service.url_email'),
+                    ],
+                    'images'      => $images,
+                ];
+            })
+            ->values()
+            ->all();
     }
 
     public static function contact(): array
@@ -151,7 +93,7 @@ class DetailPage
         return [
             'title'       => 'Contact Us',
             'eyebrow'     => 'Get in Touch',
-            'cover'       => self::image(config('data.rooms.0.feature_image')),
+            'cover'       => self::cover(config('data.rooms.0', [])),
             'excerpt'     => 'Questions about your stay, a special event, or a reservation? Our team is happy to help.',
             'description' => array_values(array_filter([
                 $addressLine !== '' ? $addressLine : null,
@@ -173,7 +115,9 @@ class DetailPage
     public static function list(mixed $value): array
     {
         return collect(Arr::wrap($value))
-            ->map(fn ($v) => self::text($v))
+            ->map(fn ($v) => self::text(
+                is_array($v) ? ($v['title'] ?? $v['name'] ?? $v['label'] ?? '') : $v
+            ))
             ->filter()
             ->values()
             ->all();
@@ -188,11 +132,31 @@ class DetailPage
             ->all();
     }
 
+    public static function keyInfo(mixed $items): array
+    {
+        return collect(Arr::wrap($items))
+            ->filter(fn ($item) => is_array($item))
+            ->map(fn ($item) => [
+                'label' => self::text($item['title'] ?? ''),
+                'value' => self::text($item['description'] ?? ''),
+                'icon'  => self::text($item['icon'] ?? ''),
+            ])
+            ->filter(fn ($row) => $row['label'] !== '' && $row['value'] !== '')
+            ->values()
+            ->all();
+    }
+
     public static function image(mixed $path): ?string
     {
         $path = ltrim(self::text(is_array($path) ? Arr::first($path) : $path), '/');
 
         return ($path !== '' && is_file(public_path($path))) ? asset($path) : null;
+    }
+
+    public static function cover(array $item): ?string
+    {
+        return self::image($item['feature_images'] ?? $item['feature_image'] ?? null)
+            ?? self::image(Arr::first(Arr::wrap($item['gallery'] ?? $item['galleries'] ?? [])));
     }
 
     public static function placeholder(): string
@@ -219,14 +183,14 @@ class DetailPage
         return $link !== '' ? ['text' => $text, 'link' => $link] : null;
     }
 
-    private static function related(Collection $items, string $imageKey, string $route): array
+    private static function related(Collection $items, string $route): array
     {
         return $items
             ->filter(fn ($i) => filled($i['title'] ?? '') && filled($i['slug'] ?? ''))
             ->take(4)
             ->map(fn ($i) => [
                 'title' => self::text($i['title']),
-                'img'   => self::image($i[$imageKey] ?? null) ?? self::placeholder(),
+                'img'   => self::cover($i) ?? self::placeholder(),
                 'url'   => route($route, $i['slug']),
             ])
             ->values()

@@ -29,7 +29,7 @@ class Seo
             'og-title'       => $fullTitle,
             'og-description' => $description,
             'og-site-name'   => $site,
-            'og-image'       => $image ?: asset('assets/img/metadata/featured_image/image.png'),
+            'og-image'       => $image ?: asset('assets/img/metadata/feature_images/image.webp'),
             'og-type'        => config('metadata.og-type', 'website'),
             'robots'         => 'index, follow',
         ], $extra);
@@ -49,7 +49,6 @@ class Seo
         );
     }
 
-    /** Halaman detail: dari array hasil DetailPage::* */
     public static function detail(array $detail, string $type = 'website'): array
     {
         $description = ($detail['excerpt'] ?? '') ?: ($detail['description'][0] ?? '');
@@ -62,7 +61,6 @@ class Seo
         );
     }
 
-    /** JSON-LD Hotel untuk homepage */
     public static function hotelSchema(): array
     {
         $a  = config('socials.address', []);
@@ -76,7 +74,7 @@ class Seo
             '@type'     => 'Hotel',
             'name'      => self::siteName(),
             'url'       => url('/'),
-            'image'     => asset('assets/img/metadata/featured_image/image.png'),
+            'image'     => asset('assets/img/metadata/feature_images/image.webp'),
             'telephone' => $cs['tel'] ?? null,
             'email'     => $cs['email'] ?? null,
             'address'   => array_filter([
